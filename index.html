@@ -3,158 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AstroPalavra - Sua Sorte Diária</title>
+    <title>AstroPalavra | O Cosmos na sua Mão</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
+        :root { --gold: #ffd700; --dark-bg: #050510; }
         body {
             font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at center, #1a0b2e 0%, #050510 100%);
+            background-color: var(--dark-bg);
             color: white;
-            min-h-screen;
+            overflow-x: hidden;
         }
+        
+        /* Fundo Animado de Estrelas */
+        #canvas-stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1; background: radial-gradient(circle at center, #1a0b2e 0%, #050510 100%);
+        }
+
         .font-serif { font-family: 'Playfair Display', serif; }
-        .gold-gradient {
+        
+        .gold-text {
             background: linear-gradient(to right, #b8860b, #ffd700, #b8860b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .btn-gold {
-            background: linear-gradient(to right, #b8860b, #ffd700, #b8860b);
-            transition: transform 0.2s;
+
+        .btn-premium {
+            background: linear-gradient(45deg, #b8860b, #ffd700);
+            box-shadow: 0 0 15px rgba(184, 134, 11, 0.4);
+            transition: all 0.3s ease;
         }
-        .btn-gold:hover { transform: scale(1.05); }
-        .glass-card {
+
+        .glass {
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .hidden { display: none; }
-        /* Animação de estrelas ao fundo */
-        #stars {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            z-index: -1; background: url('https://www.transparenttextures.com/patterns/stardust.png');
-            opacity: 0.3;
+
+        /* Dropdown Estilizado */
+        .dropdown-content {
+            display: none;
+            position: absolute; right: 0; top: 100%;
+            min-width: 200px; z-index: 100;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        /* Animação de Flutuar */
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
     </style>
 </head>
 <body>
-    <div id="stars"></div>
+    <canvas id="canvas-stars"></canvas>
 
-    <div class="max-w-4xl mx-auto px-4 py-6">
-        <header class="flex justify-between items-center mb-10">
-            <div class="flex items-center gap-2">
-                <span class="text-2xl">🌙</span>
-                <h1 class="text-xl font-serif tracking-widest uppercase">AstroPalavra</h1>
-            </div>
-            <div class="flex gap-2">
-                <button class="text-xs border border-white/20 px-3 py-1 rounded">Criar Conta</button>
-                <button class="text-xs bg-indigo-900/50 border border-indigo-400/30 px-3 py-1 rounded" onclick="abrirAdmin()">Entrar</button>
-            </div>
-        </header>
+    <header class="fixed top-0 w-full z-50 glass py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <span class="text-2xl floating">✨</span>
+            <h1 class="text-xl font-serif tracking-widest gold-text font-bold">ASTROPALAVRA</h1>
+        </div>
 
-        <section id="main-section" class="text-center mb-12">
-            <h2 class="text-2xl font-serif mb-2">Descubra a Palavra do Dia para o seu Signo!</h2>
-            <p class="text-gray-400 text-sm mb-6">Assista a um anúncio rápido para desbloquear sua mensagem.</p>
-            <button onclick="simularAnuncio()" class="btn-gold text-black font-bold px-8 py-3 rounded-lg shadow-lg uppercase tracking-tighter text-sm">
-                Assistir Anúncio ▶
+        <div class="dropdown relative">
+            <button class="bg-white/10 px-6 py-2 rounded-full border border-white/20 text-sm font-semibold flex items-center gap-2">
+                Acesso ▾
+            </button>
+            <div class="dropdown-content mt-2 glass rounded-xl p-4 shadow-2xl">
+                <button class="w-full text-left py-2 hover:gold-text border-b border-white/5">Criar Conta</button>
+                <button class="w-full text-left py-2 hover:gold-text border-b border-white/5" onclick="abrirAdmin()">Entrar</button>
+                <button class="w-full text-left py-2 text-yellow-500 font-bold">Área Premium</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 px-4 max-w-5xl mx-auto">
+        <section class="text-center mb-24 reveal">
+            <h2 class="text-4xl md:text-6xl font-serif mb-6 leading-tight">Sua Sorte está escrita nas <br><span class="gold-text">Constelações</span></h2>
+            <p class="text-gray-400 max-w-lg mx-auto mb-8 italic text-lg">"O céu não mente, ele apenas aguarda o momento certo para se revelar a você."</p>
+            <button onclick="simularAnuncio()" class="btn-premium text-black font-bold px-12 py-4 rounded-full uppercase tracking-widest hover:scale-110">
+                Desbloquear Palavra do Dia ▶
             </button>
         </section>
 
-        <div id="grid-signos" class="grid grid-cols-3 md:grid-cols-6 gap-6 mb-12 opacity-50 pointer-events-none transition-opacity duration-500">
+        <div id="grid-signos" class="grid grid-cols-3 md:grid-cols-6 gap-8 mb-32 opacity-30 pointer-events-none transition-all duration-700 reveal">
             </div>
 
-        <div class="glass-card rounded-3xl p-6 text-center mb-12 border-yellow-600/20">
-            <h3 class="text-lg font-bold">Quer mais frases? <span class="gold-gradient">Torne-se Premium!</span></h3>
-            <p class="text-xs text-gray-400 mt-1 mb-4">R$10 - Acesso Ilimitado por 30 Dias Sem Anúncios!</p>
-            <button class="btn-gold text-black px-6 py-2 rounded-full font-bold text-xs uppercase">Assine Agora</button>
-        </div>
-
-        <div id="card-frase" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-            <div class="w-full max-w-sm glass-card rounded-[2rem] overflow-hidden shadow-2xl border-yellow-500/30">
-                <div class="h-64 bg-gradient-to-t from-black to-purple-900 relative flex items-center justify-center overflow-hidden">
-                    <img id="img-signo-bg" src="" class="absolute inset-0 w-full h-full object-cover opacity-40">
-                    <span id="icon-signo-grande" class="text-8xl relative z-10 drop-shadow-2xl"></span>
-                </div>
-                <div class="p-8 text-center bg-black">
-                    <p id="texto-frase" class="text-xl font-serif italic leading-relaxed text-gray-200 mb-6">
-                        "O universo conspira a favor de quem mantém a mente positiva."
-                    </p>
-                    <div class="flex justify-center gap-4 mb-4">
-                        <button onclick="fecharCard()" class="text-xs text-gray-500 underline">Voltar</button>
-                        <button class="bg-blue-600 px-4 py-2 rounded-lg text-xs font-bold">Compartilhar</button>
-                    </div>
+        <section class="grid md:grid-cols-2 gap-12 mb-32 items-center">
+            <div class="reveal">
+                <img src="https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?auto=format&fit=crop&q=80&w=800" class="rounded-[3rem] shadow-2xl border border-white/10 floating" alt="Espaço">
+            </div>
+            <div class="reveal space-y-6">
+                <h3 class="text-3xl font-serif gold-text">Como o Cosmos te influencia?</h3>
+                <p class="text-gray-300 leading-relaxed">A astrologia não é apenas sobre o futuro, mas sobre a <strong>frequência energética</strong> do momento em que você respirou pela primeira vez. Cada planeta emite uma vibração que interage com seu campo pessoal.</p>
+                <div class="glass p-6 rounded-2xl">
+                    <h4 class="font-bold mb-2">📅 Data de Nascimento</h4>
+                    <p class="text-sm text-gray-400">Seu signo solar representa sua essência, mas a palavra do dia é calculada com base no trânsito lunar atual sobre sua casa astral.</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="modal-adm" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95">
-            <div class="glass-card p-8 rounded-2xl w-full max-w-xs text-center">
-                <h2 class="font-serif text-xl mb-4 gold-gradient">Painel ADM</h2>
-                <input type="text" id="adm-email" placeholder="Email" class="w-full bg-white/5 border border-white/10 p-2 rounded mb-2 text-sm">
-                <input type="password" id="adm-pass" placeholder="Senha" class="w-full bg-white/5 border border-white/10 p-2 rounded mb-4 text-sm">
-                <button onclick="logarAdmin()" class="btn-gold w-full py-2 rounded text-black font-bold">Acessar</button>
-                <button onclick="fecharAdmin()" class="text-xs text-gray-500 mt-4">Cancelar</button>
+        <section class="text-center mb-32 reveal">
+            <h3 class="text-3xl font-serif mb-12">Curiosidades Astrais</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass p-8 rounded-3xl hover:bg-white/5 transition">
+                    <div class="text-4xl mb-4">🌙</div>
+                    <h5 class="font-bold mb-2">Ciclos Lunares</h5>
+                    <p class="text-xs text-gray-400">A Lua muda de signo a cada 2.5 dias, alterando o humor coletivo da Terra.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover:bg-white/5 transition">
+                    <div class="text-4xl mb-4">🪐</div>
+                    <h5 class="font-bold mb-2">Retorno de Saturno</h5>
+                    <p class="text-xs text-gray-400">Aos 29 anos, Saturno volta ao ponto inicial, trazendo grandes mudanças de vida.</p>
+                </div>
+                <div class="glass p-8 rounded-3xl hover:bg-white/5 transition">
+                    <div class="text-4xl mb-4">☀️</div>
+                    <h5 class="font-bold mb-2">Ascendente</h5>
+                    <p class="text-xs text-gray-400">É a "máscara" que você usa socialmente, definida pela hora exata do parto.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass mt-20 py-16 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-2">
+                <h2 class="font-serif text-2xl gold-text mb-4">AstroPalavra</h2>
+                <p class="text-gray-500 text-sm max-w-sm">Levando a sabedoria milenar dos astros para a palma da sua mão através da tecnologia e inteligência espiritual.</p>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Links Úteis</h5>
+                <ul class="text-gray-500 text-sm space-y-2">
+                    <li class="hover:text-white cursor-pointer transition">Política de Privacidade</li>
+                    <li class="hover:text-white cursor-pointer transition">Termos de Uso</li>
+                    <li class="hover:text-white cursor-pointer transition">Mapa Astral</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Siga o Cosmos</h5>
+                <div class="flex gap-4 opacity-60">
+                    <span>IG</span> <span>TG</span> <span>FB</span> <span>VK</span>
+                </div>
             </div>
         </div>
-    </div>
+        <div class="border-t border-white/5 pt-8 text-center text-[10px] text-gray-600 tracking-widest uppercase">
+            © 2026 AstroPalavra. Todos os direitos reservados. Design by Gemini.
+        </div>
+    </footer>
 
     <script>
-        const signos = [
+        // Sistema de Estrelas Flutuantes (Canvas)
+        const canvas = document.getElementById('canvas-stars');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.onresize = resize;
+        resize();
+
+        for(let i=0; i<150; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 2,
+                speed: Math.random() * 0.5
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI*2);
+                ctx.fill();
+                s.y -= s.speed;
+                if(s.y < 0) s.y = canvas.height;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Inicializar Efeitos de Scroll
+        ScrollReveal().reveal('.reveal', { 
+            delay: 200, 
+            distance: '50px', 
+            origin: 'bottom', 
+            duration: 1000,
+            interval: 100 
+        });
+
+        // Lógica de Signos
+        const grid = document.getElementById('grid-signos');
+        const signosList = [
             {n: 'Áries', i: '♈'}, {n: 'Touro', i: '♉'}, {n: 'Gêmeos', i: '♊'},
             {n: 'Câncer', i: '♋'}, {n: 'Leão', i: '♌'}, {n: 'Virgem', i: '♍'},
             {n: 'Libra', i: '♎'}, {n: 'Escorpião', i: '♏'}, {n: 'Sagitário', i: '♐'},
             {n: 'Capricórnio', i: '♑'}, {n: 'Aquário', i: '♒'}, {n: 'Peixes', i: '♓'}
         ];
 
-        let anuncioAssistido = false;
-
-        // Renderiza Signos
-        const grid = document.getElementById('grid-signos');
-        signos.forEach(s => {
+        signosList.forEach(s => {
             const div = document.createElement('div');
-            div.className = 'flex flex-col items-center cursor-pointer group';
+            div.className = 'flex flex-col items-center cursor-pointer group transition duration-500';
             div.innerHTML = `
-                <div class="w-16 h-16 flex items-center justify-center text-3xl glass-card rounded-2xl group-hover:border-yellow-500 transition-all">${s.i}</div>
-                <span class="text-[10px] uppercase mt-2 tracking-widest text-gray-400">${s.n}</span>
+                <div class="w-16 h-16 flex items-center justify-center text-3xl glass rounded-full group-hover:border-yellow-500 group-hover:shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all">${s.i}</div>
+                <span class="text-[10px] uppercase mt-3 tracking-[0.2em] text-gray-500 font-bold">${s.n}</span>
             `;
-            div.onclick = () => mostrarFrase(s.n, s.i);
             grid.appendChild(div);
         });
 
         function simularAnuncio() {
-            alert("Iniciando anúncio de 5 segundos...");
+            alert("Sincronizando com as estrelas (5 segundos)...");
             setTimeout(() => {
-                anuncioAssistido = true;
-                document.getElementById('grid-signos').style.opacity = "1";
-                document.getElementById('grid-signos').style.pointerEvents = "auto";
-                document.getElementById('main-section').innerHTML = "<h2 class='text-green-400 font-bold'>Anúncio Concluído! Escolha seu signo.</h2>";
+                grid.style.opacity = "1";
+                grid.style.pointerEvents = "auto";
+                window.scrollTo({ top: grid.offsetTop - 150, behavior: 'smooth' });
             }, 5000);
-        }
-
-        function mostrarFrase(nome, icone) {
-            document.getElementById('icon-signo-grande').innerText = icone;
-            document.getElementById('card-frase').classList.remove('hidden');
-            // Aqui futuramente você buscaria a frase do Supabase
-            document.getElementById('texto-frase').innerText = `Mensagem para ${nome}: Grandes oportunidades surgirão para você nesta nova jornada astral.`;
-        }
-
-        function fecharCard() {
-            document.getElementById('card-frase').classList.add('hidden');
-        }
-
-        function abrirAdmin() { document.getElementById('modal-adm').classList.remove('hidden'); }
-        function fecharAdmin() { document.getElementById('modal-adm').classList.add('hidden'); }
-
-        function logarAdmin() {
-            const email = document.getElementById('adm-email').value;
-            const pass = document.getElementById('adm-pass').value;
-            if(email === 'admtest@gmail.co' && pass === '2904Vini') {
-                alert("Bem-vindo, Vinícius! Redirecionando para o banco de dados...");
-                // Aqui você redirecionaria para o painel do Supabase
-            } else {
-                alert("Dados incorretos!");
-            }
         }
     </script>
 </body>
